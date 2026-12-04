@@ -1,0 +1,19 @@
+﻿<Project>
+  <PropertyGroup>
+    <!-- 
+    IMPORTANT: Don't make use of special (ie: spaces / : ; , \ < > ?) (periods "." are good) and non-english characters in the ModName.
+     -->    
+    <ModName>UsableTreatment</ModName>
+    <ModDisplayName>Usable Treatment</ModDisplayName>
+    <RepositoryURL>https://github.com/DiFFoZ</RepositoryURL>
+    <Version>1.0.0</Version>
+
+    <!-- 
+    Enables the use of Publicized assemblies in place of the standard Barotrauma assemblies, allowing access to members that were 
+    previously restricted by access modifiers. Enable only if you know what you are doing.
+     -->
+    <UsePublicizedAssemblies>true</UsePublicizedAssemblies>
+  </PropertyGroup>
+
+  <Import Project="UserBuildData.props" />
+</Project>

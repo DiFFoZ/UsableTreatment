@@ -1,0 +1,24 @@
+﻿<Project>
+  <PropertyGroup>
+    <!-- MonoMod already supplies IgnoresAccessChecksToAttribute. Publicizer's copy triggers CS0436. -->
+    <PublicizerRuntimeStrategies>Unsafe</PublicizerRuntimeStrategies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- TODO: Remove when we upgrade to NET 10 -->
+    <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
+
+    <PackageReference Include="LuaCsForBarotraumaPlugin.Client" Version="1.0.0" Condition="'$(BuildTarget)' == 'Client'">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>build</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BuildTarget)' == 'Client'">
+    <Publicize Include="LuaCsForBarotraumaPluginClient:Barotrauma.LuaCs.PluginManagementService._assemblyLoaders" />
+  </ItemGroup>
+</Project>
