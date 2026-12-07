@@ -8,7 +8,7 @@
     <!-- TODO: Remove when we upgrade to NET 10 -->
     <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
 
-    <PackageReference Include="LuaCsForBarotraumaPlugin.Client" Version="1.0.0" Condition="'$(BuildTarget)' == 'Client'">
+    <PackageReference Include="LuaCsForBarotraumaPlugin.Client" Version="1.0.0">
       <PrivateAssets>all</PrivateAssets>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
@@ -18,7 +18,12 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup Condition="'$(BuildTarget)' == 'Client'">
-    <Publicize Include="LuaCsForBarotraumaPluginClient:Barotrauma.LuaCs.PluginManagementService._assemblyLoaders" />
+  <ItemGroup>
+    <Reference Include="BetterHealthUI">
+      <HintPath>$(MSBuildThisFileDirectory)Refs\BetterHealthUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Publicize Include="BetterHealthUI" />
+    <Publicize Include="LuaCsForBarotraumaPluginClient" />
   </ItemGroup>
 </Project>

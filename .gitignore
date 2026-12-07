@@ -61,5 +61,6 @@ ref/*
 LocalMods
 Refs/*
 !Refs/readme.txt
+Refs/BetterHealthUI.dll
 
 UserBuildData.props
