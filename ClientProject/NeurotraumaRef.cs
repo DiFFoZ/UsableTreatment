@@ -32,7 +32,7 @@ internal static class NeurotraumaRef
             return null;
         }
 
-        return plugins[0];
+        return plugins[^1];
     }
 
     public static void Cache()
@@ -93,6 +93,7 @@ internal static class NeurotraumaRef
 
     public static void Clear()
     {
+        NTInstance = null;
         s_OnButtonPressed = null;
         s_FindButton = null;
     }
