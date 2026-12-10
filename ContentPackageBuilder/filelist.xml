@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
-<ContentPackage name="%ModDisplayName%" modversion="%Version%">
+<ContentPackage name="%ModDisplayName%" modversion="%Version%" steamworkshopid="3850398043">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
   
   <Dependency identifier="LuaCsForBarotrauma" names="LuaCsForBarotrauma" ids="2559634234" order="Above" />
