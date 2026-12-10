@@ -1,4 +1,4 @@
-using Barotrauma.LuaCs;
+﻿using Barotrauma.LuaCs;
 using HarmonyLib;
 
 namespace UsableTreatment.Patches;
@@ -10,6 +10,6 @@ internal static class Patch_EventService
     [HarmonyPostfix]
     private static void SubscribeAfterReset()
     {
-        LuaCsEvents.SubscribeAfterReset();
+        UsableTreatmentPlugin.Instance.LuaEvents?.SubscribeAfterReset();
     }
 }

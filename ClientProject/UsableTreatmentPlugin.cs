@@ -1,6 +1,5 @@
 ﻿using Barotrauma.Plugins;
-using BetterHealthUI;
-using HarmonyLib;
+
 using Microsoft.Xna.Framework;
 using UsableTreatment.Patches;
 
@@ -30,20 +29,13 @@ public partial class UsableTreatmentPlugin : IBarotraumaPlugin
         LuaEvents = new();
         LuaEvents.Install();
 
-        PatchBHUI();
+        HarmonyProvider.GetHarmony().PatchAll(typeof(Patch_BetterHealthUiTreatment));
         DebugConsole.NewMessage("Plugin loaded", Color.Lime);
 
         InitProjectSpecific();
     }
 
     public partial void InitProjectSpecific();
-
-    private void PatchBHUI()
-    {
-        HarmonyProvider.GetHarmony().Patch(
-            AccessTools.Method(typeof(BetterHealthUIMod.ExperimentalMenuStyle), nameof(BetterHealthUIMod.ExperimentalMenuStyle.FindTreatmentItem)),
-            prefix: new HarmonyMethod(typeof(Patch_BetterHealthUiTreatment), nameof(Patch_BetterHealthUiTreatment.RequireApplicableCondition)));
-    }
 
     public void OnContentLoaded() { }
 
@@ -53,6 +45,8 @@ public partial class UsableTreatmentPlugin : IBarotraumaPlugin
 
         LuaEvents?.Dispose();
         LuaEvents = null!;
+
+        NeurotraumaRef.Clear();
 
         DebugConsole.NewMessage("Plugin unloaded", Color.Red);
     }
