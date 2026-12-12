@@ -31,11 +31,7 @@ public partial class UsableTreatmentPlugin : IBarotraumaPlugin
 
         HarmonyProvider.GetHarmony().PatchAll(typeof(Patch_BetterHealthUiTreatment));
         DebugConsole.NewMessage("Plugin loaded", Color.Lime);
-
-        InitProjectSpecific();
     }
-
-    public partial void InitProjectSpecific();
 
     public void OnContentLoaded() { }
 

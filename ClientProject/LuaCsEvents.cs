@@ -35,6 +35,8 @@ internal class LuaCsEvents : IEventPluginPreInitialize, IEventAssemblyUnloading,
         if (m_Installed)
         {
             Subscribe();
+
+            PreInitPatching();
         }
     }
 
