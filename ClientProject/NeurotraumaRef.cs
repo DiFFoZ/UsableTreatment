@@ -7,6 +7,10 @@ namespace UsableTreatment;
 
 internal static class NeurotraumaRef
 {
+    // todo: rewrite this plugin to luacs
+    // as doing reflecting is shit  and shit
+    // unmaintainable 
+
     public static IAssemblyPlugin? NTInstance { get; set; }
     private static MethodInfo? s_OnButtonPressed;
     private static MethodInfo? s_FindButton;
@@ -43,15 +47,12 @@ internal static class NeurotraumaRef
             return;
         }
 
-        if (s_OnButtonPressed == null || s_FindButton == null)
-        {
-            var assembly = NTInstance.GetType().Assembly;
-            var buttonsType = assembly.GetType("Neurotrauma.ClientSource.ButtonsHUI");
-            var buttonDataType = assembly.GetType("Neurotrauma.ButtonData");
+        var assembly = NTInstance.GetType().Assembly;
+        var buttonsType = assembly.GetType("Neurotrauma.ClientSource.ButtonsHUI");
+        var buttonDataType = assembly.GetType("Neurotrauma.ButtonData");
 
-            s_OnButtonPressed = AccessTools.Method(buttonsType, "OnButtonPressed");
-            s_FindButton = AccessTools.Method(buttonDataType, "Find");
-        }
+        s_OnButtonPressed = AccessTools.Method(buttonsType, "OnButtonPressed");
+        s_FindButton = AccessTools.Method(buttonDataType, "Find");
     }
 
     internal static bool CanPressTraumaShears()
@@ -79,14 +80,13 @@ internal static class NeurotraumaRef
 
         // ButtonsHUI.OnButtonPressed reads CharacterHealth.selectedLimbIndex, while
         // BHUI applies a treatment to the limb block that was clicked.
-        var healthData = CharacterHealth.OpenHealthWindow ?? health;
-        var previousSelectedLimbIndex = healthData.selectedLimbIndex;
+        var previousSelectedLimbIndex = health.selectedLimbIndex;
 
-        healthData.selectedLimbIndex = limbIndex;
+        health.selectedLimbIndex = limbIndex;
 
         s_OnButtonPressed!.Invoke(null, [entry]);
 
-        healthData.selectedLimbIndex = previousSelectedLimbIndex;
+        health.selectedLimbIndex = previousSelectedLimbIndex;
 
         return true;
     }

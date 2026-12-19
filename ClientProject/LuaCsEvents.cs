@@ -43,8 +43,6 @@ internal class LuaCsEvents : IEventPluginPreInitialize, IEventAssemblyUnloading,
     public void PreInitPatching()
     {
         NeurotraumaRef.NTInstance = NeurotraumaRef.FindNeurotraumaPlugin();
-        NeurotraumaRef.Clear();
-
         NeurotraumaRef.Cache();
     }
 
@@ -60,7 +58,6 @@ internal class LuaCsEvents : IEventPluginPreInitialize, IEventAssemblyUnloading,
             return;
         }
 
-        NeurotraumaRef.NTInstance = null;
         NeurotraumaRef.Clear();
     }
 

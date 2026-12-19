@@ -66,8 +66,6 @@ internal static class Patch_BetterHealthUiTreatment
                 continue;
             }
 
-            var health = selfHealth;
-            var index = limbIndex;
             button.OnClicked = (_, _) =>
             {
                 if (!HasSurgeryKit())
@@ -75,8 +73,10 @@ internal static class Patch_BetterHealthUiTreatment
                     return false;
                 }
 
-                return NeurotraumaRef.TryPressTraumaShears(health, index);
+                return NeurotraumaRef.TryPressTraumaShears(selfHealth, limbIndex);
             };
+
+            return;
         }
     }
 
