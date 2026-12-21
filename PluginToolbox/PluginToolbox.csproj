@@ -12,14 +12,17 @@
     <ProjectReference Include="..\ClientProject\WindowsClient.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
     </ProjectReference>
     <ProjectReference Include="..\ClientProject\LinuxClient.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
     </ProjectReference>
     <ProjectReference Include="..\ClientProject\MacClient.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
     </ProjectReference>
   </ItemGroup>
 

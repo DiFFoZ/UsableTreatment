@@ -11,8 +11,14 @@
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <DebugSymbols>true</DebugSymbols>
     <DebugType>portable</DebugType>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
     <PathMap>$([System.IO.Directory]::GetParent('$(MSBuildProjectDirectory)').FullName)\=/_/</PathMap>
   </PropertyGroup>
+
+  <ItemGroup>
+    <SourceRoot Include="$([System.IO.Directory]::GetParent('$(MSBuildProjectDirectory)').FullName)\" />
+  </ItemGroup>
 
   <Import Project="..\BuildData.props" />
 
