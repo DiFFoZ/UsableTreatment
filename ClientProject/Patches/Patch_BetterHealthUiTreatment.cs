@@ -90,6 +90,16 @@ internal static class Patch_BetterHealthUiTreatment
         }
     }
 
+    [HarmonyPatch(typeof(BetterHealthUIMod.ExperimentalMenuStyle), nameof(BetterHealthUIMod.ExperimentalMenuStyle.PopulateAfflictionList))]
+    [HarmonyPrefix]
+    public static void SortAfflictionsBeforePopulate(List<Affliction> afflictions)
+    {
+        // todo: move patch to the sort?
+        // needs testing with combined list
+
+        afflictions.Sort(AfflictionComparison.Instance);
+    }
+
     private static bool HasSurgeryKit()
     {
         return Character.Controlled?.Inventory?.FindItemByIdentifier("surgerykit".ToIdentifier(), recursive: true) != null;
