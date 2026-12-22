@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModConfig>
+  <Assembly File="%ModDir%/Windows/Client/%ModName%Client.dll" Target="Client" Platform="Windows"/>
+  <Assembly File="%ModDir%/Linux/Client/%ModName%Client.dll" Target="Client" Platform="Linux"/>
+  <Assembly File="%ModDir%/Mac/Client/%ModName%Client.dll" Target="Client" Platform="OSX"/>
+</ModConfig>

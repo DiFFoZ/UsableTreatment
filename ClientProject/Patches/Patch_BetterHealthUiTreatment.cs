@@ -1,6 +1,8 @@
 ﻿using Barotrauma;
 using BetterHealthUI;
 using HarmonyLib;
+using Neurotrauma;
+using Neurotrauma.ClientSource;
 
 namespace UsableTreatment.Patches;
 
@@ -42,12 +44,13 @@ internal static class Patch_BetterHealthUiTreatment
             return;
         }
 
-        if (!NeurotraumaRef.CanPressTraumaShears())
+        var traumashears = ButtonData.Find("traumashears");
+        if (traumashears == null)
         {
             return;
         }
 
-        int limbIndex = FindLimbIndex(selfHealth, limbType);
+        var limbIndex = FindLimbIndex(selfHealth, limbType);
         if (limbIndex < 0)
         {
             return;
@@ -73,10 +76,17 @@ internal static class Patch_BetterHealthUiTreatment
                     return false;
                 }
 
-                return NeurotraumaRef.TryPressTraumaShears(selfHealth, limbIndex);
+                var previousSelectedLimbIndex = selfHealth.selectedLimbIndex; 
+                selfHealth.selectedLimbIndex = limbIndex;
+
+                ButtonsHUI.OnButtonPressed(traumashears);
+
+                selfHealth.selectedLimbIndex = previousSelectedLimbIndex;
+
+                return true;
             };
 
-            return;
+            break;
         }
     }
 
@@ -93,28 +103,15 @@ internal static class Patch_BetterHealthUiTreatment
             return -1;
         }
 
-        var normalized = NormalizeLimbType(limbType);
+        var normalized = HF.NormalizeLimbType(limbType);
         foreach (var limb in limbs)
         {
-            if (limb != null && NormalizeLimbType(limb.type) == normalized)
+            if (limb != null && HF.NormalizeLimbType(limb.type) == normalized)
             {
                 return limb.HealthIndex;
             }
         }
 
         return -1;
-    }
-
-    private static LimbType NormalizeLimbType(LimbType type)
-    {
-        return type switch
-        {
-            LimbType.Waist => LimbType.Torso,
-            LimbType.LeftHand or LimbType.LeftForearm => LimbType.LeftArm,
-            LimbType.RightHand or LimbType.RightForearm => LimbType.RightArm,
-            LimbType.LeftFoot or LimbType.LeftThigh => LimbType.LeftLeg,
-            LimbType.RightFoot or LimbType.RightThigh => LimbType.RightLeg,
-            _ => type,
-        };
     }
 }

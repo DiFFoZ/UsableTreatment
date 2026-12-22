@@ -1,49 +1,39 @@
-﻿using Barotrauma.Plugins;
-
+﻿using Barotrauma.LuaCs;
+using HarmonyLib;
 using Microsoft.Xna.Framework;
 using UsableTreatment.Patches;
 
 namespace UsableTreatment;
 
-public partial class UsableTreatmentPlugin : IBarotraumaPlugin
+public class UsableTreatmentPlugin : IAssemblyPlugin
 {
     public static UsableTreatmentPlugin Instance { get; private set; } = null!;
 
-    // PluginServiceProvider.GetService doesn't work if it's called not in static constructor
-    public IDebugConsole DebugConsole { get; private set; } = null!;
-    public IHarmonyProvider HarmonyProvider { get; private set; } = null!;
-    public IContentPackageRetrievalService ContentPackageRetrieval { get; private set; } = null!;
+    public ILoggerService LoggerService { get; set; } = null!;
 
-    internal LuaCsEvents LuaEvents { get; private set; } = null!;
+    private Harmony? m_Harmony;
 
-    public void Init()
+    public void Initialize()
     {
         Instance = this;
 
-        var assembly = typeof(UsableTreatmentPlugin).Assembly;
-        var data = PluginLoader.TryFindPluginDataForAssembly(typeof(UsableTreatmentPlugin).Assembly) ?? throw new InvalidOperationException("Failed to find plugin data for the calling assembly.");
-        DebugConsole = PluginServiceProvider.Services.GetServiceInternal<IDebugConsole>(data, assembly);
-        HarmonyProvider = PluginServiceProvider.Services.GetServiceInternal<IHarmonyProvider>(data, assembly);
-        ContentPackageRetrieval = PluginServiceProvider.Services.GetServiceInternal<IContentPackageRetrievalService>(data, assembly);
+        m_Harmony = new Harmony(nameof(UsableTreatmentPlugin));
+        m_Harmony.PatchAll(typeof(Patch_BetterHealthUiTreatment));
 
-        LuaEvents = new();
-        LuaEvents.Install();
-
-        HarmonyProvider.GetHarmony().PatchAll(typeof(Patch_BetterHealthUiTreatment));
-        DebugConsole.NewMessage("Plugin loaded", Color.Lime);
+        LoggerService.Log($"[{nameof(UsableTreatmentPlugin)}] Plugin loaded", Color.Lime);
     }
 
-    public void OnContentLoaded() { }
+    public void OnLoadCompleted() { }
+
+    public void PreInitPatching() { }
 
     public void Dispose()
     {
+        m_Harmony?.UnpatchSelf();
+        m_Harmony = null;
+
         Instance = null!;
 
-        LuaEvents?.Dispose();
-        LuaEvents = null!;
-
-        NeurotraumaRef.Clear();
-
-        DebugConsole.NewMessage("Plugin unloaded", Color.Red);
+        LoggerService.Log($"[{nameof(UsableTreatmentPlugin)}] Plugin unloaded", Color.Red);
     }
 }

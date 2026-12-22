@@ -23,7 +23,12 @@
       <HintPath>$(MSBuildThisFileDirectory)Refs\BetterHealthUI.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Neurotrauma">
+      <HintPath>$(MSBuildThisFileDirectory)Refs\Neurotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Publicize Include="BetterHealthUI" />
     <Publicize Include="LuaCsForBarotraumaPluginClient" />
+    <Publicize Include="Neurotrauma" />
   </ItemGroup>
 </Project>
